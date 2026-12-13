@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>Snake</title>
 <meta name="claude:search" content="A simple snake game. Swipe on the board or tap the arrow buttons to steer the snake, eat food to grow, and avoid walls and your own tail. Plain dark board with a bright green snake, like the classic phone game.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#10150d">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f2f4ee;--board:#dfe6d2;--ink:#1d2a14;--snake:#2f7d32;--food:#d6402b;--btn:#c9d4b8;
@@ -50,7 +52,7 @@ function start(){
   clearInterval(timer);timer=setInterval(tick,120);draw();
 }
 function turn(x,y){
-  if(x===-dir.x&&y===-dir.y)return; // no 180° turn
+  if(x===-dir.x&&y===-dir.y)return;
   next={x,y};
 }
 function tick(){
@@ -95,6 +97,7 @@ cv.addEventListener('touchend',e=>{
   t0=null;
 });
 snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];food={x:15,y:10};draw();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
 </body>
 </html>
